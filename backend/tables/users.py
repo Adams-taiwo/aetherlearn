@@ -1,7 +1,7 @@
 from sqlalchemy import Column, String, UniqueConstraint
 from typing import List
 
-from ..db.session import Base
+from ..db import Base
 
 
 class User(Base):
@@ -10,7 +10,7 @@ class User(Base):
         UniqueConstraint(
             "student_id", "matric_number", "email",
             name="uq_user"
-        )
+        ),
     )
 
     student_id = Column(String, nullable=False, index=True, primary_key=True, unique=True)

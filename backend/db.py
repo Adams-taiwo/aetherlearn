@@ -3,7 +3,7 @@ from typing import AsyncGenerator
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
 from sqlalchemy.orm import DeclarativeBase
 
-from ..config import Config
+from .config import Config
 
 
 class Base(DeclarativeBase):
@@ -16,6 +16,8 @@ async_session_maker = async_sessionmaker(bind=engine, class_=AsyncSession, expir
 
 async def create_db_and_tables():
     async with engine.begin() as conn:
+        from .tables.users import User
+
         await conn.run_sync(Base.metadata.create_all)
 
 async def create_async_session() -> AsyncGenerator[AsyncSession, None]:
